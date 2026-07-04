@@ -1,6 +1,6 @@
 # TheSampleBankProject
 
-A Spring Boot based banking backend application focused on implementing core banking workflows such as account handling, transaction processing, and transfer amount requests.
+A Spring Boot based banking backend application focused on implementing core banking workflows such as account handling, transaction processing, and fund transfer operations.
 
 ---
 
@@ -8,7 +8,7 @@ A Spring Boot based banking backend application focused on implementing core ban
 
 🛠 Currently in Development  
 
-The current focus of the project is implementing:
+Current focus areas:
 - Fund Transfer Workflow
 - Transaction Handling
 - Swagger/OpenAPI Documentation
@@ -26,7 +26,7 @@ The current focus of the project is implementing:
 - Account creation workflow
 - Credit & debit operations
 - Balance enquiry APIs
-- Transfer amount functionality
+- Fund transfer functionality
 
 ### 🚧 In Progress
 - Transaction validation
@@ -121,27 +121,19 @@ mvn spring-boot:run
 
 ---
 
-## 🌐 API Access
+## 📖 Swagger UI Access
 
-Once the application starts successfully:
-
-### Base URL
-
-```text
-http://localhost:8080
-```
-
-### Swagger UI
+After running the application, open:
 
 ```text
 http://localhost:8080/swagger-ui/index.html
 ```
 
-External users/developers can:
-- Access REST APIs
-- Test endpoints directly from Swagger UI
-- View request & response structures
-- Explore API documentation
+Use Swagger UI to:
+- Test APIs directly from browser
+- Send request bodies
+- View API responses
+- Explore endpoint documentation
 
 ---
 
