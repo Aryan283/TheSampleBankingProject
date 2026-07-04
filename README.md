@@ -7,31 +7,39 @@ A Spring Boot based banking backend application focused on implementing core ban
 ## 🚀 Project Status
 
 🛠 Currently in Development  
-The current focus of the project is implementing the **Transfer Amount Request** workflow and improving backend transaction handling.
+
+The current focus of the project is implementing:
+- Fund Transfer Workflow
+- Transaction Handling
+- Swagger/OpenAPI Documentation
+- Validation & Exception Handling
 
 ---
 
 ## 📌 Features
 
-### Current Features
+### ✅ Current Features
 - Spring Boot backend setup
 - Maven project configuration
 - Layered backend architecture
 - REST API development structure
-
-### In Progress
+- Account creation workflow
+- Credit & debit operations
+- Balance enquiry APIs
 - Transfer amount functionality
-- Transaction validation
-- Banking workflow APIs
 
-### Planned Features
-- Account creation
-- Fund transfer
+### 🚧 In Progress
+- Transaction validation
+- Transfer workflow optimization
+- Swagger documentation
+- Global exception handling
+
+### 🔮 Planned Features
 - Transaction history
-- Customer management
 - JWT Authentication
 - Kafka Integration
-- Swagger Documentation
+- Docker Support
+- Unit & Integration Testing
 
 ---
 
@@ -41,12 +49,16 @@ The current focus of the project is implementing the **Transfer Amount Request**
 - Java
 - Spring Boot
 - Spring Web
+- Spring Data JPA
 
 ### Build Tool
 - Maven
 
 ### Database
-- MySQL (Planned / Configurable)
+- MySQL
+
+### API Documentation
+- Swagger / OpenAPI
 
 ### Version Control
 - Git & GitHub
@@ -59,40 +71,49 @@ The current focus of the project is implementing the **Transfer Amount Request**
 src/
  ├── main/
  │    ├── java/
+ │    │     ├── controller/
+ │    │     ├── service/
+ │    │     ├── repository/
+ │    │     ├── dto/
+ │    │     ├── entity/
+ │    │     ├── utils/
+ │    │     ├── exception/
+ │    │     └── config/
+ │    │
  │    └── resources/
  │
  └── test/
-```
-
-Planned architecture:
-
-```text
-controller/
-service/
-repository/
-entity/
-dto/
-exception/
-config/
 ```
 
 ---
 
 ## ⚙️ How to Run
 
-### Clone Repository
+### 1️⃣ Clone Repository
 
 ```bash
 git clone https://github.com/Aryan283/TheSampleBankProject.git
 ```
 
-### Navigate to Project
+### 2️⃣ Navigate to Project
 
 ```bash
 cd TheSampleBankProject
 ```
 
-### Run Application
+### 3️⃣ Configure Database
+
+Update your `application.properties` file:
+
+```properties
+spring.datasource.url=jdbc:mysql://localhost:3306/samplebank
+spring.datasource.username=your_username
+spring.datasource.password=your_password
+```
+
+---
+
+### 4️⃣ Run Application
 
 ```bash
 mvn spring-boot:run
@@ -100,24 +121,27 @@ mvn spring-boot:run
 
 ---
 
-## 🧠 Concepts Practiced
+## 🌐 API Access
 
-### Spring Boot
-- REST APIs
-- Dependency Injection
-- Layered Architecture
-- Service-Based Design
+Once the application starts successfully:
 
-### Backend Development
-- Request/Response Handling
-- API Design
-- Exception Handling
-- Transaction Processing
+### Base URL
 
-### SQL Concepts
-- Joins
-- Aggregations
-- Transaction Queries
+```text
+http://localhost:8080
+```
+
+### Swagger UI
+
+```text
+http://localhost:8080/swagger-ui/index.html
+```
+
+External users/developers can:
+- Access REST APIs
+- Test endpoints directly from Swagger UI
+- View request & response structures
+- Explore API documentation
 
 ---
 
@@ -137,12 +161,34 @@ Client Request
 
 ---
 
+## 🧠 Concepts Practiced
+
+### Spring Boot
+- REST APIs
+- Dependency Injection
+- Layered Architecture
+- Service-Based Design
+
+### Backend Development
+- Request/Response Handling
+- API Design
+- Validation
+- Exception Handling
+- Transaction Processing
+
+### SQL Concepts
+- Joins
+- Aggregations
+- Transaction Queries
+
+---
+
 ## 📌 Future Improvements
 
 - JWT Authentication
 - Kafka Event Streaming
 - Docker Support
-- Swagger/OpenAPI
+- Swagger Enhancements
 - Unit & Integration Testing
 - Microservices Architecture
 
@@ -150,7 +196,8 @@ Client Request
 
 ## 👨‍💻 Author
 
-Aryan Sharma
+Aryan Sharma  
 
-Software Engineer | Java Backend Developer
-(I'm open to new roles)
+Software Engineer | Java Backend Developer  
+
+Open to Backend Development Opportunities
