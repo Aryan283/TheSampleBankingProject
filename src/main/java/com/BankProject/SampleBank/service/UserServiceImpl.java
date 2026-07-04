@@ -172,13 +172,12 @@ public class UserServiceImpl implements UserService{
 
     @Override
     public BankResponse transfer(TransferRequest request) {
-        //get the account to debit
-        //check if the amount getting debited is not more than the current balance
-        //debit the account
-        //get the account to credit
-        //credit the amount
 
-        boolean isDestinationAccountExist = userRepository.existsByAccountNumber(request.getDestinationAccountNumber());
+        boolean isDestinationAccountExist =
+                userRepository.existsByAccountNumber(
+                        request.getDestinationAccountNumber()
+                );
+
         if(!isDestinationAccountExist){
             return BankResponse.builder()
                     .responseCode(AccountUtils.ACCOUNT_NOT_EXIST_CODE)
@@ -187,17 +186,48 @@ public class UserServiceImpl implements UserService{
                     .build();
         }
 
-        User sourceAccountUser = userRepository.findByAccountNumber(request.getSourceAccountNumber());
-        if(request.getAmount().compareTo(sourceAccountUser.getAccountBalance()) > 0){
+        User sourceAccountUser =
+                userRepository.findByAccountNumber(
+                        request.getSourceAccountNumber()
+                );
+
+        if(request.getAmount().compareTo(
+                sourceAccountUser.getAccountBalance()) > 0){
+
             return BankResponse.builder()
                     .responseCode(AccountUtils.INSUFFICIENT_BALANCE_CODE)
                     .responseMessage(AccountUtils.INSUFFICIENT_BALANCE_MESSAGE)
                     .accountInfo(null)
                     .build();
         }
-        sourceAccountUser.setAccountBalance(sourceAccountUser.getAccountBalance().subtract(request.getAmount()));
+
+        // Debit source account
+        sourceAccountUser.setAccountBalance(
+                sourceAccountUser.getAccountBalance()
+                        .subtract(request.getAmount())
+        );
+
         userRepository.save(sourceAccountUser);
 
-        //write code for crediting the destination account 
+
+        // Credit destination account
+        User destinationUser =
+                userRepository.findByAccountNumber(
+                        request.getDestinationAccountNumber()
+                );
+
+        destinationUser.setAccountBalance(
+                destinationUser.getAccountBalance()
+                        .add(request.getAmount())
+        );
+
+        userRepository.save(destinationUser);
+
+
+        return BankResponse.builder()
+                .responseCode(AccountUtils.TRANSFER_SUCCESSFUL_CODE)
+                .responseMessage(AccountUtils.TRANSFER_SUCCESSFUL_MESSAGE)
+                .accountInfo(null)
+                .build();
     }
 }
